@@ -1,22 +1,29 @@
-EVFlow - Updated Website
+EVFlow - Website with Interactive Simulator
 
-CONTENTS
+FILES
 - index.html
 - style.css
 - script.js
 
-HOW TO UPDATE YOUR GITHUB PAGES WEBSITE
-1. Download and extract this ZIP on your computer.
-2. Open your GitHub repository:
-   https://github.com/2520949-boop/Smart-EV-Charging-Website
-3. Open the repository's main page and choose Add file > Upload files.
-4. Upload index.html, style.css and script.js from the extracted folder.
-5. If GitHub asks whether to replace existing files, confirm the upload.
-6. Scroll down and click Commit changes.
-7. Wait a short time, then refresh your website:
+HOW TO REPLACE THE WEBSITE FILES ON GITHUB
+1. Download this ZIP and extract it.
+2. Open: https://github.com/2520949-boop/Smart-EV-Charging-Website
+3. Select Add file > Upload files.
+4. Upload index.html, style.css and script.js together.
+5. Scroll down and select Commit changes. Confirm if asked.
+6. Open the live website and refresh:
    https://2520949-boop.github.io/Smart-EV-Charging-Website/
 
-IMPORTANT
-- This is a static website. Its queue activity button displays an explanation of the verified Python run; it does not execute or connect to the Python simulation.
-- Latest displayed Python run: sessions 927, 928, 1733, 929; average waiting 2.71 min; maximum waiting 10.85 min; total charging time 120.09 min; simulated energy delivered 108.49 kWh.
-- EVFlow is a presentation website for the EEE236 project.
+NEW INTERACTIVE SIMULATOR
+Open the website and scroll to "Run the EV charging simulator".
+Press "Start Simulation". It demonstrates four sample EVs, two charging ports, a FIFO waiting queue, port activity, and completion results. Press "Run Again" to replay.
+
+IMPORTANT TECHNICAL NOTE
+The website simulator is an interactive JavaScript front-end demonstration. It does not run or connect to the project's Python backend. The verified Python run results are separately displayed on the page.
+
+LATEST VERIFIED PYTHON RUN
+Sessions: 927, 928, 1733, 929
+Average waiting time: 2.71 minutes
+Maximum waiting time: 10.85 minutes
+Total charging time: 120.09 minutes
+Simulated energy delivered: 108.49 kWh

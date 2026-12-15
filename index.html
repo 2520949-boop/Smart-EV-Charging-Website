@@ -60,6 +60,38 @@
       <div class="demo-output" id="demoOutput" aria-live="polite">Select “Show queue activity” to view the queue event.</div>
     </section>
 
+
+    <section class="section" id="live-simulator">
+      <div class="section-heading"><p class="eyebrow">INTERACTIVE DEMONSTRATION</p><h2>Run the EV charging simulator</h2>
+        <p>Press Start Simulation to see vehicles arrive, use charging ports and wait in the FIFO queue.</p>
+      </div>
+      <div class="simulator">
+        <div class="simulator-top">
+          <div><span class="live-dot"></span><b>EVFlow Demo Simulator</b><p>2 charging ports • 4 sample EVs • FIFO queue</p></div>
+          <button class="primary-btn" id="startSimulation">▶ Start Simulation</button>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-side">
+            <h3>Charging station</h3>
+            <div class="port-card" id="port1"><div><b>PORT P1</b><span>50 kW</span></div><strong class="port-status">Available</strong><div class="progress"><i></i></div><small class="port-vehicle">No vehicle</small></div>
+            <div class="port-card" id="port2"><div><b>PORT P2</b><span>60 kW</span></div><strong class="port-status">Available</strong><div class="progress"><i></i></div><small class="port-vehicle">No vehicle</small></div>
+          </div>
+          <div class="sim-side">
+            <h3>Waiting queue <span class="queue-count" id="queueCount">0</span></h3>
+            <div class="queue-list" id="queueList"><p class="empty-state">No vehicles waiting</p></div>
+            <h3 class="activity-title">Simulation activity</h3>
+            <div class="activity-log" id="activityLog" aria-live="polite">Ready. Press Start Simulation.</div>
+          </div>
+        </div>
+        <div class="sim-results" id="simResults">
+          <div><span>Completed vehicles</span><b id="completedCount">0 / 4</b></div>
+          <div><span>Vehicles that waited</span><b id="waitedCount">0</b></div>
+          <div><span>Demo elapsed time</span><b id="elapsedTime">0 min</b></div>
+        </div>
+        <p class="sim-disclaimer">Educational front-end demonstration: this button runs a JavaScript simulation in the website. It is not connected to or executing the Python backend. The verified Python results are shown in the Simulation Results section above.</p>
+      </div>
+    </section>
+
     <section class="section" id="queue">
       <div class="section-heading"><p class="eyebrow">HOW THE QUEUE WORKS</p><h2>First In, First Out (FIFO)</h2></div>
       <div class="steps">
