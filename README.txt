@@ -1,23 +1,22 @@
-GROUP 8 - EVFlow Website
-========================
+EVFlow - Updated Website
 
-Files:
-- index.html : website content and page structure
-- style.css  : responsive design and visual styling
-- script.js  : interactive sample simulation
+CONTENTS
+- index.html
+- style.css
+- script.js
 
-HOW TO OPEN:
-1. Extract the ZIP file.
-2. Open the extracted folder.
-3. Double-click index.html.
-4. It will open in your browser. Internet is only needed for the optional Google Fonts; the site itself runs locally.
+HOW TO UPDATE YOUR GITHUB PAGES WEBSITE
+1. Download and extract this ZIP on your computer.
+2. Open your GitHub repository:
+   https://github.com/2520949-boop/Smart-EV-Charging-Website
+3. Open the repository's main page and choose Add file > Upload files.
+4. Upload index.html, style.css and script.js from the extracted folder.
+5. If GitHub asks whether to replace existing files, confirm the upload.
+6. Scroll down and click Commit changes.
+7. Wait a short time, then refresh your website:
+   https://2520949-boop.github.io/Smart-EV-Charging-Website/
 
-HOW TO PUBLISH:
-This is a static front-end website. It can be hosted using GitHub Pages or another static website host. Upload all three website files while keeping them in the same folder.
-
-IMPORTANT PROJECT NOTES:
-- This website is a presentation/demo interface for the EEE236 Python project; it does not replace the Python simulation.
-- The verified Python report results are: 4 vehicles, 2 ports, 0.0 min average waiting time, 46.82 min total charging time, and 43.37 kWh simulated energy.
-- P1=50 kW and P2=60 kW are model assumptions.
-- The public dataset is EPFL/DESL Level-3 EV Charging Dataset.
-- The interactive button demonstrates the sample vehicle allocation in the browser. The verified numeric results are displayed from the Python project run.
+IMPORTANT
+- This is a static website. Its queue activity button displays an explanation of the verified Python run; it does not execute or connect to the Python simulation.
+- Latest displayed Python run: sessions 927, 928, 1733, 929; average waiting 2.71 min; maximum waiting 10.85 min; total charging time 120.09 min; simulated energy delivered 108.49 kWh.
+- EVFlow is a presentation website for the EEE236 project.
