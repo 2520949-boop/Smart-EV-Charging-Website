@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart EV Charging Station Queue and Energy Demand Simulation System - EEE236 Group 8">
+  <title>Smart EV Charging | Group 8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-icon">⚡</span><span>EV<span class="brand-accent">Flow</span><small>SMART CHARGING SIMULATION</small></span></a>
+    <nav>
+      <a href="#overview">Overview</a><a href="#simulator">Simulator</a><a href="#architecture">System Design</a>
+      <a href="#features">Features</a><a href="#team">Team</a>
+    </nav>
+    <a class="nav-cta" href="#simulator">Try Simulation <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> EEE236 • GROUP 8 PROJECT</div>
+        <h1>Smarter queues.<br><span>Better charging.</span></h1>
+        <p class="hero-copy">A Python-based simulation system that manages EV arrivals, charging ports, waiting queues and energy demand at a smart charging station.</p>
+        <div class="hero-actions"><a class="btn primary" href="#simulator">Explore the Simulator <span>→</span></a><a class="btn secondary" href="#architecture">Explore the System</a></div>
+        <div class="hero-stats"><div><strong>2</strong><small>Charging ports</small></div><div><strong>4</strong><small>Sample EV sessions</small></div><div><strong>9</strong><small>OOP concepts</small></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="charge-card">
+          <div class="charge-card-top"><span>STATION STATUS</span><span class="live-dot">● LIVE DEMO</span></div>
+          <div class="station-symbol">⚡</div>
+          <h3>IUB EV Station</h3><p class="muted">Smart charging hub</p>
+          <div class="mini-port-row"><div class="mini-port"><span class="mini-light"></span><b>P1</b><small>50 kW</small><em>Available</em></div><div class="mini-port"><span class="mini-light"></span><b>P2</b><small>60 kW</small><em>Available</em></div></div>
+          <div class="energy-line"><span>Energy management</span><b>Ready</b></div><div class="energy-track"><i></i></div>
+        </div>
+        <div class="floating-chip chip-a">↗ Queue management</div><div class="floating-chip chip-b">⌁ Energy insights</div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-heading"><div><div class="eyebrow">PROJECT OVERVIEW</div><h2>One station. Smarter decisions.</h2></div><p>When multiple electric vehicles arrive, available ports are limited. Our system simulates how vehicles are assigned, how queues are managed, and how charging demand is calculated.</p></div>
+      <div class="info-grid">
+        <article class="info-card"><div class="card-icon">🚘</div><h3>EV Arrivals</h3><p>Vehicle sessions are created from real public charging-session data.</p></article>
+        <article class="info-card"><div class="card-icon">🔌</div><h3>Port Allocation</h3><p>Vehicles are assigned to an available charging port.</p></article>
+        <article class="info-card"><div class="card-icon">⌛</div><h3>FIFO Queue</h3><p>If both ports are busy, vehicles wait in First-In, First-Out order.</p></article>
+        <article class="info-card"><div class="card-icon">📊</div><h3>Energy Reports</h3><p>The model calculates charging time and simulated energy delivered.</p></article>
+      </div>
+    </section>
+
+    <section class="sim-section" id="simulator">
+      <div class="section-heading"><div><div class="eyebrow">INTERACTIVE DEMONSTRATION</div><h2>Charging station simulator</h2></div><p>Run the sample scenario to see how the station assigns vehicles to two charging ports.</p></div>
+      <div class="sim-toolbar"><div><span class="status-dot"></span><b id="sim-status">System ready</b><small> • Sample dataset scenario</small></div><button class="btn primary" id="run-btn">▶ Run simulation</button></div>
+      <div class="dashboard-grid">
+        <div class="panel ports-panel"><div class="panel-title"><div><span class="eyebrow">LIVE STATION</span><h3>Charging ports</h3></div><span class="soft-pill">2 PORTS</span></div>
+          <div class="port-card" id="port-p1"><div class="port-icon">⚡</div><div class="port-main"><b>Port P1</b><small>Maximum model power: 50 kW</small><div class="progress"><i id="p1-progress"></i></div><small id="p1-state">Available</small></div><span class="port-state" id="p1-badge">IDLE</span></div>
+          <div class="port-card" id="port-p2"><div class="port-icon">⚡</div><div class="port-main"><b>Port P2</b><small>Maximum model power: 60 kW</small><div class="progress"><i id="p2-progress"></i></div><small id="p2-state">Available</small></div><span class="port-state" id="p2-badge">IDLE</span></div>
+          <div class="queue-box"><div class="queue-head"><b>Waiting queue</b><span id="queue-count">0 vehicles</span></div><div id="queue-list" class="queue-empty">No vehicles waiting</div></div>
+        </div>
+        <div class="panel metrics-panel"><div class="panel-title"><div><span class="eyebrow">SIMULATION SUMMARY</span><h3>Performance snapshot</h3></div><span class="soft-pill">RESULTS</span></div>
+          <div class="metric-grid">
+            <div class="metric"><small>Total vehicles</small><strong id="m-vehicles">4</strong><span>Sample sessions</span></div>
+            <div class="metric"><small>Charging ports</small><strong>2</strong><span>P1 and P2</span></div>
+            <div class="metric"><small>Average waiting</small><strong id="m-wait">0.0 <i>min</i></strong><span>Calculated by model</span></div>
+            <div class="metric"><small>Energy delivered</small><strong id="m-energy">43.37 <i>kWh</i></strong><span>Simulated energy</span></div>
+          </div>
+          <div class="result-note"><span>✓</span><div><b id="result-title">Ready to simulate</b><p id="result-copy">Press “Run simulation” to view the sample vehicle allocation.</p></div></div>
+        </div>
+      </div>
+      <div class="panel table-panel"><div class="panel-title"><div><span class="eyebrow">SAMPLE VEHICLE SESSIONS</span><h3>Vehicle activity</h3></div><span class="soft-pill">4 RECORDS</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Source session</th><th>Arrival (relative)</th><th>Energy (model)</th><th>Port</th><th>Status</th></tr></thead><tbody id="vehicle-rows">
+          <tr><td>EV-01</td><td>1</td><td>00 min</td><td>4.90 kWh</td><td>—</td><td><span class="tag pending">Pending</span></td></tr>
+          <tr><td>EV-02</td><td>1130</td><td>00 min</td><td>10.51 kWh</td><td>—</td><td><span class="tag pending">Pending</span></td></tr>
+          <tr><td>EV-03</td><td>1131</td><td>18 min</td><td>12.32 kWh</td><td>—</td><td><span class="tag pending">Pending</span></td></tr>
+          <tr><td>EV-04</td><td>2</td><td>22 min</td><td>15.64 kWh</td><td>—</td><td><span class="tag pending">Pending</span></td></tr>
+        </tbody></table></div>
+      </div>
+      <p class="small-note">Note: This interactive front-end is an educational demonstration. The report's verified Python run records 43.37 kWh total simulated energy and 46.82 minutes total charging time. Port ratings are model assumptions; dataset energy values are real recorded measurements and are not the same as simulated energy.</p>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="section-heading"><div><div class="eyebrow">SYSTEM DESIGN</div><h2>Built with object-oriented design.</h2></div><p>The project divides responsibilities into classes so that vehicle data, charging resources, queue operations and simulation control remain organized.</p></div>
+      <div class="architecture">
+        <div class="class-chain"><div class="class-box base">Vehicle <small>Abstract Base Class</small></div><span>↓ inherits</span><div class="class-box">ElectricVehicle</div><span>↓ inherits</span><div class="class-box">BatteryElectricVehicle</div><span>↓ inherits</span><div class="class-box final">DatasetElectricVehicle</div></div>
+        <div class="architecture-side"><div class="class-box station">Station <small>Coordinates station resources</small></div><div class="relation">contains · composition ↓</div><div class="side-children"><div class="class-box">ChargingPort</div><div class="class-box">ChargingQueue</div></div><div class="class-box sim">Simulation <small>Coordinates the complete process</small></div></div>
+      </div>
+      <h3 class="subheading">The 9 OOP concepts used</h3>
+      <div class="oop-grid">
+        <div><b>01</b><strong>Classes & Objects</strong><p>Blueprints and their instances.</p></div><div><b>02</b><strong>Encapsulation</strong><p>Data and related methods together.</p></div>
+        <div><b>03</b><strong>Inheritance</strong><p>Four-level vehicle class hierarchy.</p></div><div><b>04</b><strong>Polymorphism</strong><p>Overridden methods in child classes.</p></div>
+        <div><b>05</b><strong>Abstraction</strong><p>Abstract Vehicle base class.</p></div><div><b>06</b><strong>Composition</strong><p>Station contains ports and queue.</p></div>
+        <div><b>07</b><strong>Operator Overloading</strong><p>+ adds vehicle battery capacities.</p></div><div><b>08</b><strong>Exception Handling</strong><p>Controlled handling of errors.</p></div>
+        <div><b>09</b><strong>External Libraries</strong><p>Pandas, OpenPyXL and Matplotlib.</p></div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="features"><div class="section-heading"><div><div class="eyebrow">PROJECT FEATURES</div><h2>From raw data to useful insight.</h2></div><p>Two optional features extend the core simulation and make its results easier to understand and reuse.</p></div>
+      <div class="feature-grid"><article class="feature-card"><div class="feature-number">FEATURE 01</div><div class="feature-emoji">📈</div><h3>Data visualization</h3><p>Matplotlib generates an energy-consumption bar chart and a stay-time-versus-energy scatter plot.</p><div class="feature-foot">MATPLOTLIB · 2 CHARTS</div></article>
+      <article class="feature-card"><div class="feature-number">FEATURE 02</div><div class="feature-emoji">🗂️</div><h3>CSV & JSON persistence</h3><p>Simulation summaries are saved in CSV and JSON files for later review and analysis.</p><div class="feature-foot">CSV · JSON REPORTS</div></article></div>
+      <div class="dataset-strip"><div><div class="eyebrow">PUBLIC DATA SOURCE</div><h3>EPFL / DESL Level-3 EV Charging Dataset</h3><p>1,878 real charging-session records. The dataset includes arrival, departure, stay duration, energy, power and battery SOC fields.</p></div><a href="https://github.com/DESL-EPFL/Level-3-EV-charging-dataset" target="_blank" rel="noopener">View dataset ↗</a></div>
+    </section>
+
+    <section class="team-section" id="team"><div class="eyebrow">THE PROJECT TEAM</div><h2>EEE236 · Group 8</h2><div class="team-grid"><div class="member"><span>01</span><div><b>Nafisa Haque Seanjuti</b><small>ID: 2520949</small></div></div><div class="member"><span>02</span><div><b>SM Istiuk Ul Islam Raian</b><small>ID: 2520918</small></div></div></div><p class="course-line">Independent University, Bangladesh · Section 01 · Autumn 2026</p></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-icon">⚡</span><span>EV<span class="brand-accent">Flow</span><small>SMART CHARGING SIMULATION</small></span></a><p>EEE236 Final Project · Group 8</p><a href="#home">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
